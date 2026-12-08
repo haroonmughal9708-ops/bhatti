@@ -59,6 +59,7 @@
       <h2 style="margin-bottom:14px;">➕ Add New Book / Stationery</h2>
       <form id="addProductForm" class="admin-form">
         <input type="text" id="prodName" placeholder="Item Name (e.g., Physics Class 10 Textbook)" required />
+        
         <select id="prodCategory" required>
           <option value="Textbooks">Textbooks</option>
           <option value="Notebooks">Notebooks & Registers</option>
@@ -66,9 +67,19 @@
           <option value="Art">Art Supplies</option>
           <option value="Office">Office Stationery</option>
         </select>
+        
         <input type="number" id="prodPrice" placeholder="Price in Rs. (e.g., 450)" required />
-        <input type="url" id="prodImage" placeholder="Image URL (optional)" />
-        <button type="submit" class="btn-whatsapp" style="width:100%;">Add Item to Store</button>
+
+        <label style="display:block; font-size:0.85rem; color:#4b5563; margin-bottom:4px;">
+          Product Photo (Gallery or Camera):
+        </label>
+        <input type="file" id="prodImageFile" accept="image/png, image/jpeg, image/webp" />
+        
+        <img id="imagePreview" src="" alt="Preview" class="hidden" style="width:120px; height:90px; object-fit:cover; border-radius:6px; margin-bottom:10px; border:1px solid #d1d5db;" />
+
+        <button type="submit" id="addProdBtn" class="btn-whatsapp" style="width:100%;">
+          + Add Item to Store
+        </button>
       </form>
 
       <h3 style="margin:24px 0 10px;">Current Store Inventory</h3>
