@@ -1,23 +1,7 @@
-// Replace with your friend's WhatsApp number (with country code, no '+' or leading '0')
-// Example for Pakistan: 923001234567
-const SHOP_WHATSAPP_NUMBER = "923001234567";
-
-// Sample products (we will replace this array with Supabase database fetch in Step 2)
-const products = [
-  { id: 1, name: "Spiral Ruled Register (300 Pages)", category: "Notebooks", price: 320, image: "https://placehold.co/300x200/e2e8f0/1e3a8a?text=Spiral+Register" },
-  { id: 2, name: "Piano Ballpoint Pen (Pack of 10)", category: "Pens", price: 250, image: "https://placehold.co/300x200/e2e8f0/1e3a8a?text=Ballpoint+Pens" },
-  { id: 3, name: "Oxford Progressive English Book 9", category: "Textbooks", price: 890, image: "https://placehold.co/300x200/e2e8f0/1e3a8a?text=English+Textbook" },
-  { id: 4, name: "12-Color Water Paint & Brush Set", category: "Art", price: 450, image: "https://placehold.co/300x200/e2e8f0/1e3a8a?text=Water+Paints" },
-  { id: 5, name: "Heavy Duty Office Stapler + Pins", category: "Office", price: 550, image: "https://placehold.co/300x200/e2e8f0/1e3a8a?text=Office+Stapler" },
-  { id: 6, name: "A4 Printing Paper Rim (500 Sheets)", category: "Office", price: 1450, image: "https://placehold.co/300x200/e2e8f0/1e3a8a?text=A4+Paper+Rim" },
-  { id: 7, name: "Geometry Box Stainless Steel", category: "Notebooks", price: 380, image: "https://placehold.co/300x200/e2e8f0/1e3a8a?text=Geometry+Box" },
-  { id: 8, name: "Whiteboard Marker Set (4 Colors)", category: "Pens", price: 300, image: "https://placehold.co/300x200/e2e8f0/1e3a8a?text=Markers" }
-];
-
+let products = [];
 let cart = JSON.parse(localStorage.getItem("book_depot_cart")) || [];
 let currentCategory = "All";
 
-// DOM Elements
 const productGrid = document.getElementById("productGrid");
 const searchInput = document.getElementById("searchInput");
 const cartCount = document.getElementById("cartCount");
@@ -26,7 +10,23 @@ const cartItemsContainer = document.getElementById("cartItems");
 const cartDrawer = document.getElementById("cartDrawer");
 const cartOverlay = document.getElementById("cartOverlay");
 
-// Render Products
+// Fetch Products from Supabase
+async function loadProducts() {
+  productGrid.innerHTML = `<p>Loading books & stationery...</p>`;
+  const { data, error } = await db
+    .from("products")
+    .select("*")
+    .eq("in_stock", true)
+    .order("id", { ascending: false });
+
+  if (error) {
+    productGrid.innerHTML = `<p style="color:red;">Error loading products: ${error.message}</p>`;
+    return;
+  }
+  products = data || [];
+  renderProducts();
+}
+
 function renderProducts() {
   const query = searchInput.value.toLowerCase();
   const filtered = products.filter(p => {
@@ -43,7 +43,7 @@ function renderProducts() {
   productGrid.innerHTML = filtered.map(product => `
     <div class="product-card">
       <div>
-        <img src="${product.image}" alt="${product.name}" class="product-img" />
+        <img src="${product.image || 'https://placehold.co/300x200?text=No+Image'}" alt="${product.name}" class="product-img" />
         <span class="product-cat">${product.category}</span>
         <h3 class="product-title">${product.name}</h3>
       </div>
@@ -55,14 +55,13 @@ function renderProducts() {
   `).join("");
 }
 
-// Cart Functions
 function addToCart(productId) {
   const existing = cart.find(item => item.id === productId);
   if (existing) {
     existing.qty += 1;
   } else {
     const product = products.find(p => p.id === productId);
-    cart.push({ ...product, qty: 1 });
+    if (product) cart.push({ ...product, qty: 1 });
   }
   saveAndRenderCart();
 }
@@ -79,7 +78,6 @@ function updateQty(productId, change) {
 
 function saveAndRenderCart() {
   localStorage.setItem("book_depot_cart", JSON.stringify(cart));
-  
   const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
   const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
 
@@ -106,10 +104,9 @@ function saveAndRenderCart() {
   `).join("");
 }
 
-// Validate Checkout Form
 function getCustomerDetails() {
   if (cart.length === 0) {
-    alert("Your cart is empty! Please add books or stationery first.");
+    alert("Your cart is empty!");
     return null;
   }
   const name = document.getElementById("custName").value.trim();
@@ -123,19 +120,47 @@ function getCustomerDetails() {
   return { name, phone, address };
 }
 
-// Handle Order Submission (COD or WhatsApp)
-function processOrder(method) {
+// Save BOTH COD and WhatsApp orders to Supabase
+async function processOrder(method) {
   const customer = getCustomerDetails();
   if (!customer) return;
 
-  const orderId = "ORD-" + Math.floor(100000 + Math.random() * 900000);
-  const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+  const codBtn = document.getElementById("codOrderBtn");
+  const waBtn = document.getElementById("whatsappOrderBtn");
+  codBtn.disabled = true;
+  waBtn.disabled = true;
 
-  // Build item list string
-  const itemsText = cart.map(item => `• ${item.name} (x${item.qty}) - Rs. ${item.price * item.qty}`).join("\n");
+  const orderCode = "ORD-" + Math.floor(100000 + Math.random() * 900000);
+  const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+  const orderItems = cart.map(item => ({
+    id: item.id,
+    name: item.name,
+    price: item.price,
+    qty: item.qty
+  }));
+
+  const { error } = await db.from("orders").insert([{
+    order_code: orderCode,
+    customer_name: customer.name,
+    phone: customer.phone,
+    address: customer.address,
+    method: method,
+    items: orderItems,
+    total_amount: totalPrice,
+    status: "Pending"
+  }]);
+
+  codBtn.disabled = false;
+  waBtn.disabled = false;
+
+  if (error) {
+    alert("Could not place order: " + error.message);
+    return;
+  }
 
   if (method === "WhatsApp") {
-    const message = `*New Order: ${orderId}*\n` +
+    const itemsText = orderItems.map(i => `• ${i.name} (x${i.qty}) - Rs. ${i.price * i.qty}`).join("\n");
+    const message = `*New Order: ${orderCode}*\n` +
       `*Method:* WhatsApp Order\n\n` +
       `*Customer:* ${customer.name}\n` +
       `*Phone:* ${customer.phone}\n` +
@@ -143,25 +168,22 @@ function processOrder(method) {
       `*Items:*\n${itemsText}\n\n` +
       `*Total Bill:* Rs. ${totalPrice}`;
 
-    const whatsappUrl = `https://wa.me/${SHOP_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-    window.open(whatsappUrl, "_blank");
+    window.open(`https://wa.me/${SHOP_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank");
   }
 
-  // Clear cart & show confirmation
   cart = [];
   saveAndRenderCart();
   document.getElementById("checkoutForm").reset();
   toggleCart(false);
 
-  document.getElementById("confirmMessage").innerHTML = 
-    `Order ID: <strong>${orderId}</strong><br>` +
+  document.getElementById("confirmMessage").innerHTML =
+    `Order ID: <strong>${orderCode}</strong><br>` +
     `Payment Method: <strong>${method}</strong><br>` +
     `Total: <strong>Rs. ${totalPrice}</strong><br><br>` +
     `We will contact you shortly at ${customer.phone} to confirm delivery.`;
   document.getElementById("confirmModal").classList.remove("hidden");
 }
 
-// Drawer & Event Listeners
 function toggleCart(open) {
   cartDrawer.classList.toggle("open", open);
   cartOverlay.classList.toggle("hidden", !open);
@@ -176,7 +198,6 @@ document.getElementById("closeModalBtn").addEventListener("click", () => {
 
 document.getElementById("codOrderBtn").addEventListener("click", () => processOrder("Cash on Delivery"));
 document.getElementById("whatsappOrderBtn").addEventListener("click", () => processOrder("WhatsApp"));
-
 searchInput.addEventListener("input", renderProducts);
 
 document.querySelectorAll(".cat-btn").forEach(btn => {
@@ -188,6 +209,5 @@ document.querySelectorAll(".cat-btn").forEach(btn => {
   });
 });
 
-// Initial Load
-renderProducts();
+loadProducts();
 saveAndRenderCart();
