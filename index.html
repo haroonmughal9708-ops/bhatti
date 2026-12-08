@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Al-Madina Book Depot & Stationery</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Header & Search -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <div class="logo">
+        <h1>📚 Book Depot & Stationery</h1>
+        <p>Textbooks, Registers, Art & Office Supplies</p>
+      </div>
+
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search books, registers, pens..." />
+      </div>
+
+      <button class="cart-btn" id="openCartBtn">
+        🛒 Cart (<span id="cartCount">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <!-- Category Filters -->
+  <section class="categories container">
+    <button class="cat-btn active" data-category="All">All Items</button>
+    <button class="cat-btn" data-category="Textbooks">Textbooks</button>
+    <button class="cat-btn" data-category="Notebooks">Notebooks & Registers</button>
+    <button class="cat-btn" data-category="Pens">Pens & Markers</button>
+    <button class="cat-btn" data-category="Art">Art Supplies</button>
+    <button class="cat-btn" data-category="Office">Office Stationery</button>
+  </section>
+
+  <!-- Product Grid -->
+  <main class="container">
+    <div id="productGrid" class="product-grid">
+      <!-- Products are injected dynamically by store.js -->
+    </div>
+  </main>
+
+  <!-- Slide-Over Cart & Checkout Drawer -->
+  <div id="cartOverlay" class="overlay hidden"></div>
+  <aside id="cartDrawer" class="cart-drawer">
+    <div class="cart-header">
+      <h2>Your Shopping Cart</h2>
+      <button id="closeCartBtn" class="close-btn">&times;</button>
+    </div>
+
+    <div id="cartItems" class="cart-items">
+      <!-- Cart items injected here -->
+    </div>
+
+    <div class="cart-footer">
+      <div class="total-row">
+        <span>Total Amount:</span>
+        <strong>Rs. <span id="cartTotal">0</span></strong>
+      </div>
+
+      <!-- Checkout Form -->
+      <form id="checkoutForm" class="checkout-form">
+        <h3>Delivery Details</h3>
+        <input type="text" id="custName" placeholder="Full Name *" required />
+        <input type="tel" id="custPhone" placeholder="Phone / WhatsApp Number (e.g. 03001234567) *" required />
+        <textarea id="custAddress" rows="2" placeholder="Complete Delivery Address & Landmark *" required></textarea>
+
+        <div class="checkout-actions">
+          <button type="button" id="codOrderBtn" class="btn-cod">
+            🚚 Place Cash on Delivery Order
+          </button>
+          <button type="button" id="whatsappOrderBtn" class="btn-whatsapp">
+            💬 Order via WhatsApp
+          </button>
+        </div>
+      </form>
+    </div>
+  </aside>
+
+  <!-- Order Confirmation Modal -->
+  <div id="confirmModal" class="modal hidden">
+    <div class="modal-content">
+      <h2>✅ Order Placed Successfully!</h2>
+      <p id="confirmMessage"></p>
+      <button id="closeModalBtn" class="btn-cod">Continue Shopping</button>
+    </div>
+  </div>
+
+  <script src="js/store.js"></script>
+</body>
+</html>
