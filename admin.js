@@ -141,3 +141,112 @@ async function deleteProduct(id) {
 }
 
 checkAuth();
+const prodImageFileInput = document.getElementById("prodImageFile");
+const imagePreview = document.getElementById("imagePreview");
+
+// Show live preview when friend selects or snaps a photo
+prodImageFileInput.addEventListener("change", (e) => {
+  const file = e.target.files[0];
+  if (file) {
+    imagePreview.src = URL.createObjectURL(file);
+    imagePreview.classList.remove("hidden");
+  } else {
+    imagePreview.classList.add("hidden");
+  }
+});
+
+// Add New Product + Upload Image to Supabase Storage
+document.getElementById("addProductForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const submitBtn = document.getElementById("addProdBtn");
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Uploading & Saving...";
+
+  const name = document.getElementById("prodName").value.trim();
+  const category = document.getElementById("prodCategory").value;
+  const price = Number(document.getElementById("prodPrice").value);
+  const file = prodImageFileInput.files[0];
+
+  let imageUrl = "";
+
+  // 1. Upload image if one was chosen
+  if (file) {
+    const fileExt = file.name.split(".").pop();
+    const fileName = `${Date.now()}-${Math.random().toString(36).substring(2, 8)}.${fileExt}`;
+
+    const { error: uploadError } = await db.storage
+      .from("product-images")
+      .upload(fileName, file, {
+        cacheControl: "3600",
+        upsert: false
+      });
+
+    if (uploadError) {
+      alert("Image upload failed: " + uploadError.message);
+      submitBtn.disabled = false;
+      submitBtn.textContent = "+ Add Item to Store";
+      return;
+    }
+
+    // 2. Get the public URL of the uploaded photo
+    const { data: publicUrlData } = db.storage
+      .from("product-images")
+      .getPublicUrl(fileName);
+
+    imageUrl = publicUrlData.publicUrl;
+  }
+
+  // 3. Save product details + image URL into database
+  const { error: dbError } = await db
+    .from("products")
+    .insert([{ name, category, price, image: imageUrl }]);
+
+  submitBtn.disabled = false;
+  submitBtn.textContent = "+ Add Item to Store";
+
+  if (dbError) {
+    alert("Error adding product: " + dbError.message);
+  } else {
+    document.getElementById("addProductForm").reset();
+    imagePreview.classList.add("hidden");
+    fetchAdminProducts();
+  }
+});
+
+// Fetch & Delete Products (also removes photo from Storage to save space)
+async function fetchAdminProducts() {
+  const list = document.getElementById("adminProductsList");
+  const { data } = await db.from("products").select("*").order("id", { ascending: false });
+
+  if (!data || data.length === 0) {
+    list.innerHTML = `<p>No products in store.</p>`;
+    return;
+  }
+
+  list.innerHTML = data.map(p => `
+    <div class="prod-row">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <img src="${p.image || 'https://placehold.co/60x60?text=No+Img'}" style="width:50px; height:50px; object-fit:cover; border-radius:4px;" />
+        <div>
+          <strong>${p.name}</strong> <span style="font-size:0.85rem; color:#6b7280;">(${p.category})</span>
+          <div>Rs. ${p.price}</div>
+        </div>
+      </div>
+      <button class="btn-danger" onclick="deleteProduct(${p.id}, '${p.image || ''}')">Delete</button>
+    </div>
+  `).join("");
+}
+
+async function deleteProduct(id, imageUrl) {
+  if (!confirm("Delete this item from the store?")) return;
+
+  // Delete photo from Storage bucket if it was uploaded there
+  if (imageUrl && imageUrl.includes("/product-images/")) {
+    const fileName = imageUrl.split("/product-images/")[1];
+    await db.storage.from("product-images").remove([fileName]);
+  }
+
+  await db.from("products").delete().eq("id", id);
+  fetchAdminProducts();
+}
