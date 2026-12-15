@@ -3,94 +3,790 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bhatti Book Depot & Stationery</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>Bhatti Book Depot &amp; Stationery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+  <style>
+    :root {
+      --navy: #0c2b6b;
+      --navy-dark: #081e4d;
+      --blue-mid: #16499a;
+      --text-dark: #111827;
+      --text-muted: #4b5563;
+      --border: #d1d5db;
+      --bg-light: #f4f6f9;
+      --white: #ffffff;
+      --green-badge: #16a34a;
+      --whatsapp: #25d366;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      color: var(--text-dark);
+      background-color: var(--white);
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button,
+    input,
+    select {
+      font-family: inherit;
+    }
+
+    /* Top Utility Bar */
+    .top-bar {
+      background-color: var(--navy);
+      color: var(--white);
+      font-size: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .top-bar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 6px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .top-left,
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .top-left span,
+    .top-right a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      opacity: 0.95;
+    }
+
+    .divider {
+      opacity: 0.35;
+    }
+
+    /* Main Header */
+    .main-header {
+      background-color: var(--white);
+      padding: 14px 20px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .main-header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .brand-icon {
+      width: 48px;
+      height: 44px;
+      background-color: var(--navy);
+      color: var(--white);
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+    }
+
+    .brand-name {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 13px;
+      font-weight: 600;
+      font-style: italic;
+      color: var(--blue-mid);
+    }
+
+    .search-box {
+      flex: 1;
+      max-width: 540px;
+      display: flex;
+      align-items: center;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--white);
+    }
+
+    .search-box input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 10px 18px;
+      font-size: 14px;
+      color: var(--text-dark);
+    }
+
+    .search-box input::placeholder {
+      color: #6b7280;
+    }
+
+    .search-btn {
+      background-color: var(--navy);
+      color: var(--white);
+      border: none;
+      padding: 10px 20px;
+      cursor: pointer;
+      font-size: 15px;
+      transition: background-color 0.2s;
+    }
+
+    .search-btn:hover {
+      background-color: var(--navy-dark);
+    }
+
+    .cart-btn {
+      background-color: var(--navy);
+      color: var(--white);
+      border: none;
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.2s;
+    }
+
+    .cart-btn:hover {
+      background-color: var(--navy-dark);
+    }
+
+    /* Navigation Bar */
+    .nav-bar {
+      background-color: var(--navy);
+      color: var(--white);
+    }
+
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      overflow-x: auto;
+    }
+
+    .nav-item {
+      padding: 11px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border-radius: 4px 4px 0 0;
+      transition: background-color 0.2s;
+    }
+
+    .nav-item.active {
+      background-color: var(--blue-mid);
+    }
+
+    .nav-item:hover {
+      background-color: rgba(255, 255, 255, 0.12);
+    }
+
+    /* Hero Banner */
+    .hero {
+      position: relative;
+      background:
+        linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.96) 0%,
+          rgba(255, 255, 255, 0.88) 46%,
+          rgba(255, 255, 255, 0.18) 100%
+        ),
+        url("https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1600&q=80")
+          center/cover no-repeat;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .hero-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 36px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 290px;
+    }
+
+    .hero-copy {
+      max-width: 520px;
+    }
+
+    .hero-copy h1 {
+      font-size: clamp(28px, 3.6vw, 42px);
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .hero-tagline {
+      font-family: "Caveat", cursive;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .hero-visual {
+      display: flex;
+      align-items: flex-end;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .book-mockup {
+      width: 155px;
+      background: var(--white);
+      border: 2px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 12px;
+      box-shadow: 0 12px 24px rgba(12, 43, 107, 0.16);
+      text-align: center;
+    }
+
+    .book-mockup-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 2px solid var(--navy);
+      padding-bottom: 4px;
+      margin-bottom: 8px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .book-mockup-top span:first-child {
+      font-size: 13px;
+      letter-spacing: 0.04em;
+    }
+
+    .book-mockup-top span:last-child {
+      font-size: 26px;
+      line-height: 1;
+    }
+
+    .book-mockup-art {
+      height: 115px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #dbeafe 0%, #fef08a 75%, #16a34a 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--navy);
+      padding: 8px;
+    }
+
+    .pencil-cup {
+      background: var(--white);
+      padding: 12px 14px;
+      border-radius: 10px;
+      box-shadow: 0 10px 20px rgba(12, 43, 107, 0.12);
+      display: flex;
+      gap: 5px;
+      align-items: flex-end;
+    }
+
+    .pencil {
+      width: 8px;
+      height: 76px;
+      border-radius: 3px 3px 0 0;
+    }
+
+    /* Main Content */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 22px 20px 36px;
+    }
+
+    /* Category Pills & Sort */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .pills {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      color: var(--text-dark);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .pill i {
+      color: var(--navy);
+    }
+
+    .pill.active,
+    .pill:hover {
+      border-color: var(--navy);
+      background-color: #eff6ff;
+    }
+
+    .sort-select {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-dark);
+      cursor: pointer;
+    }
+
+    /* Product Card */
+    .product-card {
+      max-width: 470px;
+      background: var(--white);
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+
+    .product-thumb-wrap {
+      position: relative;
+      width: 135px;
+      flex-shrink: 0;
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+      padding: 8px;
+      background: #fafafa;
+    }
+
+    .stock-badge {
+      position: absolute;
+      top: -8px;
+      left: 8px;
+      background-color: var(--green-badge);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .product-thumb-box {
+      height: 155px;
+      background: linear-gradient(180deg, #eff6ff 0%, #fef9c3 75%, #bbf7d0 100%);
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 8px;
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    .product-info h2 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-dark);
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .product-publisher {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .product-price {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .add-cart-btn {
+      background-color: var(--navy);
+      color: var(--white);
+      border: none;
+      border-radius: 6px;
+      padding: 9px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .add-cart-btn:hover {
+      background-color: var(--navy-dark);
+    }
+
+    /* Trust Strip */
+    .trust-strip {
+      background-color: var(--bg-light);
+      border-top: 1px solid #e5e7eb;
+      padding: 20px;
+    }
+
+    .trust-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      align-items: center;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 8px 16px;
+      border-right: 1px solid #d1d5db;
+    }
+
+    .trust-item:last-child {
+      border-right: none;
+    }
+
+    .trust-item i {
+      font-size: 26px;
+      color: var(--navy);
+    }
+
+    .trust-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .trust-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Floating WhatsApp Button */
+    .whatsapp-float {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background-color: var(--whatsapp);
+      color: var(--white);
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      z-index: 50;
+    }
+
+    @media (max-width: 900px) {
+      .main-header-inner {
+        flex-wrap: wrap;
+      }
+      .search-box {
+        order: 3;
+        max-width: 100%;
+        flex-basis: 100%;
+      }
+      .trust-inner {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+      .trust-item {
+        border-right: none;
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .product-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .trust-inner {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
-
-  <!-- Header & Search -->
-  <header class="navbar">
-    <div class="container nav-content">
-      <div class="logo">
-        <h1>📚 Bhatti Book Depot & Stationary</h1>
-        <p>Textbooks, Registers, Art & Office Supplies</p>
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <div class="top-left">
+        <span><i class="fa-solid fa-phone"></i> +92 300 1234567</span>
+        <span class="divider">|</span>
+        <span><i class="fa-solid fa-envelope"></i> info@bhattibookdepot.pk</span>
+        <span class="divider">|</span>
+        <span><i class="fa-solid fa-location-dot"></i> Gujranwala</span>
       </div>
-
-      <div class="search-box">
-        <input type="text" id="searchInput" placeholder="Search books, registers, pens..." />
+      <div class="top-right">
+        <a href="#"><i class="fa-solid fa-user"></i> My Account</a>
+        <span class="divider">|</span>
+        <a href="#"><i class="fa-regular fa-heart"></i> Wishlist</a>
+        <span class="divider">|</span>
+        <a href="#"><i class="fa-solid fa-right-to-bracket"></i> Login / Register</a>
       </div>
+    </div>
+  </div>
 
-      <button class="cart-btn" id="openCartBtn">
-        🛒 Cart (<span id="cartCount">0</span>)
+  <!-- Header -->
+  <header class="main-header">
+    <div class="main-header-inner">
+      <a href="#" class="brand">
+        <div class="brand-icon">
+          <i class="fa-solid fa-book-open"></i>
+        </div>
+        <div>
+          <div class="brand-name">Bhatti Book Depot</div>
+          <div class="brand-sub">&amp; Stationery</div>
+        </div>
+      </a>
+
+      <form class="search-box" onsubmit="return false;">
+        <input
+          type="text"
+          placeholder="Search books, registers, pens..."
+          aria-label="Search books, registers, pens"
+        />
+        <button type="submit" class="search-btn" aria-label="Search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+      </form>
+
+      <button type="button" class="cart-btn" id="cartBtn">
+        <i class="fa-solid fa-cart-shopping"></i>
+        Cart (<span id="cartCount">1</span>)
       </button>
     </div>
   </header>
 
-  <!-- Category Filters -->
-  <section class="categories container">
-    <button class="cat-btn active" data-category="All">All Items</button>
-    <button class="cat-btn" data-category="Textbooks">Textbooks</button>
-    <button class="cat-btn" data-category="Notebooks">Notebooks & Registers</button>
-    <button class="cat-btn" data-category="Pens">Pens & Markers</button>
-    <button class="cat-btn" data-category="Art">Art Supplies</button>
-    <button class="cat-btn" data-category="Office">Office Stationery</button>
-  </section>
-
-  <!-- Product Grid -->
-  <main class="container">
-    <div id="productGrid" class="product-grid">
-      <!-- Products are injected dynamically by store.js -->
+  <!-- Primary Navigation -->
+  <nav class="nav-bar" aria-label="Main Navigation">
+    <div class="nav-inner">
+      <a href="#" class="nav-item active"><i class="fa-solid fa-house"></i> Home</a>
+      <a href="#" class="nav-item">Textbooks <i class="fa-solid fa-chevron-down"></i></a>
+      <a href="#" class="nav-item">Notebooks &amp; Registers <i class="fa-solid fa-chevron-down"></i></a>
+      <a href="#" class="nav-item">Pens &amp; Markers <i class="fa-solid fa-chevron-down"></i></a>
+      <a href="#" class="nav-item">Art Supplies <i class="fa-solid fa-chevron-down"></i></a>
+      <a href="#" class="nav-item">Office Stationery <i class="fa-solid fa-chevron-down"></i></a>
+      <a href="#" class="nav-item">More <i class="fa-solid fa-chevron-down"></i></a>
     </div>
-  </main>
+  </nav>
 
-  <!-- Slide-Over Cart & Checkout Drawer -->
-  <div id="cartOverlay" class="overlay hidden"></div>
-  <aside id="cartDrawer" class="cart-drawer">
-    <div class="cart-header">
-      <h2>Your Shopping Cart</h2>
-      <button id="closeCartBtn" class="close-btn">&times;</button>
-    </div>
-
-    <div id="cartItems" class="cart-items">
-      <!-- Cart items injected here -->
-    </div>
-
-    <div class="cart-footer">
-      <div class="total-row">
-        <span>Total Amount:</span>
-        <strong>Rs. <span id="cartTotal">0</span></strong>
+  <!-- Hero Banner -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <h1>Books, Registers and Stationery Delivered to Your Door</h1>
+        <p class="hero-tagline">Learn &bull; Write &bull; Grow</p>
       </div>
 
-      <!-- Checkout Form -->
-      <form id="checkoutForm" class="checkout-form">
-        <h3>Delivery Details</h3>
-        <input type="text" id="custName" placeholder="Full Name *" required />
-        <input type="tel" id="custPhone" placeholder="Phone / WhatsApp Number (e.g. 03001234567) *" required />
-        <textarea id="custAddress" rows="2" placeholder="Complete Delivery Address & Landmark *" required></textarea>
-
-        <div class="checkout-actions">
-          <button type="button" id="codOrderBtn" class="btn-cod">
-            🚚 Place Cash on Delivery Order
-          </button>
-          <button type="button" id="whatsappOrderBtn" class="btn-whatsapp">
-            💬 Order via WhatsApp
-          </button>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="book-mockup">
+          <div class="book-mockup-top">
+            <span>ENGLISH</span>
+            <span>9</span>
+          </div>
+          <div class="book-mockup-art">Punjab Textbook Cover</div>
         </div>
-      </form>
+        <div class="pencil-cup">
+          <div class="pencil" style="background: #f59e0b;"></div>
+          <div class="pencil" style="background: #3b82f6;"></div>
+          <div class="pencil" style="background: #ef4444;"></div>
+          <div class="pencil" style="background: #10b981;"></div>
+          <div class="pencil" style="background: #eab308;"></div>
+        </div>
+      </div>
     </div>
-  </aside>
+  </section>
 
-  <!-- Order Confirmation Modal -->
-  <div id="confirmModal" class="modal hidden">
-    <div class="modal-content">
-      <h2>✅ Order Placed Successfully!</h2>
-      <p id="confirmMessage"></p>
-      <button id="closeModalBtn" class="btn-cod">Continue Shopping</button>
+  <!-- Catalog Section -->
+  <main class="container">
+    <div class="filter-bar">
+      <div class="pills">
+        <button type="button" class="pill active">
+          <i class="fa-solid fa-border-all"></i> All Items
+        </button>
+        <button type="button" class="pill">
+          <i class="fa-solid fa-book"></i> Textbooks
+        </button>
+        <button type="button" class="pill">
+          <i class="fa-solid fa-book-journal-whills"></i> Notebooks &amp; Registers
+        </button>
+        <button type="button" class="pill">
+          <i class="fa-solid fa-pen"></i> Pens &amp; Markers
+        </button>
+        <button type="button" class="pill">
+          <i class="fa-solid fa-palette"></i> Art Supplies
+        </button>
+        <button type="button" class="pill">
+          <i class="fa-solid fa-briefcase"></i> Office Stationery
+        </button>
+      </div>
+
+      <select class="sort-select" aria-label="Sort products">
+        <option value="newest">Newest</option>
+        <option value="price-low">Price: Low to High</option>
+        <option value="price-high">Price: High to Low</option>
+      </select>
     </div>
-  </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="config.js"></script>
-  <script src="store.js"></script>
+    <!-- Product Card -->
+    <article class="product-card">
+      <div class="product-thumb-wrap">
+        <span class="stock-badge">In Stock</span>
+        <div class="product-thumb-box">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;">
+            <span style="font-size:11px;">ENGLISH</span>
+            <span style="font-size:22px;">9</span>
+          </div>
+          <span style="font-size:10px;text-align:center;">Class IX Textbook</span>
+        </div>
+      </div>
+
+      <div class="product-info">
+        <h2>English 9 &ndash; Class IX Textbook</h2>
+        <p class="product-publisher">Punjab Curriculum and Textbook Board, Lahore</p>
+        <div class="product-price">Rs. 139</div>
+        <button type="button" class="add-cart-btn" id="addToCartBtn">
+          <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+        </button>
+      </div>
+    </article>
+  </main>
+
+  <!-- Trust Strip -->
+  <section class="trust-strip" aria-label="Store guarantees">
+    <div class="trust-inner">
+      <div class="trust-item">
+        <i class="fa-solid fa-shield-halved"></i>
+        <div>
+          <div class="trust-title">Secure Shopping</div>
+          <div class="trust-sub">100% Safe &amp; Secure</div>
+        </div>
+      </div>
+      <div class="trust-item">
+        <i class="fa-solid fa-truck-fast"></i>
+        <div>
+          <div class="trust-title">Fast Delivery</div>
+          <div class="trust-sub">All Over Pakistan</div>
+        </div>
+      </div>
+      <div class="trust-item">
+        <i class="fa-solid fa-headset"></i>
+        <div>
+          <div class="trust-title">24/7 Support</div>
+          <div class="trust-sub">Always Here to Help</div>
+        </div>
+      </div>
+      <div class="trust-item">
+        <i class="fa-solid fa-award"></i>
+        <div>
+          <div class="trust-title">Quality Products</div>
+          <div class="trust-sub">Best Choice</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating WhatsApp Button -->
+  <a
+    href="https://wa.me/923001234567"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="whatsapp-float"
+    aria-label="Chat on WhatsApp"
+  >
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <script>
+    const addToCartBtn = document.getElementById("addToCartBtn");
+    const cartCountEl = document.getElementById("cartCount");
+
+    addToCartBtn.addEventListener("click", () => {
+      const current = parseInt(cartCountEl.textContent, 10) || 0;
+      cartCountEl.textContent = current + 1;
+    });
+  </script>
 </body>
 </html>
