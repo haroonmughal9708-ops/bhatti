@@ -401,6 +401,7 @@
       </section>
 
       <!-- TAB 2: Manage Inventory -->
+      <!-- TAB 2: Manage Inventory -->
       <section id="productsTab" class="hidden">
         <div class="panel">
           <h2>Add New Book / Stationery Item</h2>
@@ -428,12 +429,16 @@
               <input type="number" id="prodPrice" class="form-control" min="1" step="1" placeholder="150" required />
             </div>
             <div>
-              <label style="font-size:12px;font-weight:700;">Cover Top Label</label>
-              <input type="text" id="prodBadgeTop" class="form-control" placeholder="URDU" value="BOOK" required />
+              <label style="font-size:12px;font-weight:700;">Product Image (Optional)</label>
+              <input type="file" id="prodImage" class="form-control" accept="image/*" style="padding:7px;" />
             </div>
             <div>
-              <label style="font-size:12px;font-weight:700;">Cover Class / Qty</label>
-              <input type="text" id="prodBadgeNum" class="form-control" placeholder="9" value="9" required />
+              <label style="font-size:12px;font-weight:700;">Fallback Label</label>
+              <input type="text" id="prodBadgeTop" class="form-control" placeholder="URDU" value="BOOK" />
+            </div>
+            <div>
+              <label style="font-size:12px;font-weight:700;">Fallback Class/Qty</label>
+              <input type="text" id="prodBadgeNum" class="form-control" placeholder="9" value="9" />
             </div>
             <div>
               <button type="submit" class="btn btn-success" style="width:100%;" id="addProdBtn">
@@ -441,6 +446,10 @@
               </button>
             </div>
           </form>
+          <div id="imagePreviewWrap" class="hidden" style="margin-top:12px;display:flex;align-items:center;gap:10px;">
+            <img id="imagePreview" src="" alt="Preview" style="width:60px;height:75px;object-fit:cover;border-radius:6px;border:1px solid #cbd5e1;" />
+            <span style="font-size:12px;color:var(--text-muted);font-weight:600;">Image ready to upload</span>
+          </div>
         </div>
 
         <div class="panel">
@@ -449,6 +458,7 @@
             <table>
               <thead>
                 <tr>
+                  <th>Image</th>
                   <th>Title</th>
                   <th>Publisher / Brand</th>
                   <th>Category</th>
@@ -458,7 +468,7 @@
                 </tr>
               </thead>
               <tbody id="productsTableBody">
-                <tr><td colspan="6">Loading products...</td></tr>
+                <tr><td colspan="7">Loading products...</td></tr>
               </tbody>
             </table>
           </div>
