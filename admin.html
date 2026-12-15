@@ -476,9 +476,7 @@
       </section>
     </main>
   </div>
-
   <script>
-    // Replace with your Supabase Project URL and Anon Key
     const SUPABASE_URL = "https://mkyczehxtpjzymoogmbg.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_hLr1838LnasSV3qaMoyOGA_BpgFgfxj";
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
@@ -486,8 +484,22 @@
     const loginView = document.getElementById("loginView");
     const dashboardView = document.getElementById("dashboardView");
     const loginError = document.getElementById("loginError");
+    const prodImageInput = document.getElementById("prodImage");
+    const imagePreviewWrap = document.getElementById("imagePreviewWrap");
+    const imagePreview = document.getElementById("imagePreview");
 
-    // 1. Auth Session Listener
+    // Preview selected image before upload
+    prodImageInput.addEventListener("change", () => {
+      const file = prodImageInput.files[0];
+      if (file) {
+        imagePreview.src = URL.createObjectURL(file);
+        imagePreviewWrap.classList.remove("hidden");
+      } else {
+        imagePreviewWrap.classList.add("hidden");
+      }
+    });
+
+    // Auth Session Listener
     db.auth.onAuthStateChange((_event, session) => {
       if (session?.user) {
         loginView.classList.add("hidden");
@@ -500,7 +512,7 @@
       }
     });
 
-    // 2. Sign In Handler
+    // Sign In
     document.getElementById("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       loginError.textContent = "";
@@ -513,17 +525,15 @@
       const { error } = await db.auth.signInWithPassword({ email, password });
       btn.disabled = false;
 
-      if (error) {
-        loginError.textContent = error.message;
-      }
+      if (error) loginError.textContent = error.message;
     });
 
-    // 3. Logout Handler
+    // Logout
     document.getElementById("logoutBtn").addEventListener("click", async () => {
       await db.auth.signOut();
     });
 
-    // 4. Load Products & Orders
+    // Load Products & Orders
     async function fetchAllData() {
       const [{ data: products }, { data: orders }] = await Promise.all([
         db.from("products").select("*").order("created_at", { ascending: false }),
@@ -533,7 +543,6 @@
       const prodList = products || [];
       const orderList = orders || [];
 
-      // Update KPI Stats
       document.getElementById("statProducts").textContent = prodList.length;
       document.getElementById("statOrders").textContent = orderList.length;
       document.getElementById("statPending").textContent = orderList.filter(
@@ -547,7 +556,7 @@
       renderProductsTable(prodList);
     }
 
-    // 5. Render Orders Table
+    // Render Orders Table
     function renderOrdersTable(orders) {
       const tbody = document.getElementById("ordersTableBody");
       if (orders.length === 0) {
@@ -590,11 +599,11 @@
         .join("");
     }
 
-    // 6. Render Products Table
+    // Render Products Table with Image Thumbnail
     function renderProductsTable(products) {
       const tbody = document.getElementById("productsTableBody");
       if (products.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6">No products in catalog.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7">No products in catalog.</td></tr>`;
         return;
       }
 
@@ -602,6 +611,13 @@
         .map(
           (p) => `
           <tr>
+            <td>
+              ${
+                p.image_url
+                  ? `<img src="${p.image_url}" alt="${p.title}" style="width:46px;height:58px;object-fit:cover;border-radius:4px;border:1px solid #cbd5e1;" />`
+                  : `<div style="width:46px;height:58px;background:#eff6ff;color:var(--navy);font-size:10px;font-weight:800;display:grid;place-items:center;border-radius:4px;text-align:center;">${p.badge_top}</div>`
+              }
+            </td>
             <td><strong>${p.title}</strong></td>
             <td>${p.publisher}</td>
             <td>${p.category}</td>
@@ -615,7 +631,7 @@
               <button type="button" class="btn btn-outline btn-sm" onclick="toggleStock(${p.id}, ${!p.in_stock})">
                 ${p.in_stock ? "Mark Out" : "Mark In Stock"}
               </button>
-              <button type="button" class="btn btn-danger btn-sm" onclick="deleteProduct(${p.id})">
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteProduct(${p.id}, '${p.image_url || ""}')">
                 <i class="fa-solid fa-trash"></i>
               </button>
             </td>
@@ -625,11 +641,37 @@
         .join("");
     }
 
-    // 7. Admin Mutations
+    // Add Product + Upload Image to Supabase Storage
     document.getElementById("addProductForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const btn = document.getElementById("addProdBtn");
       btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Saving...`;
+
+      let uploadedImageUrl = null;
+      const imageFile = prodImageInput.files[0];
+
+      if (imageFile) {
+        const fileExt = imageFile.name.split(".").pop();
+        const fileName = `${Date.now()}-${Math.random().toString(36).substring(2, 8)}.${fileExt}`;
+
+        const { error: uploadError } = await db.storage
+          .from("product-images")
+          .upload(fileName, imageFile, { cacheControl: "3600", upsert: false });
+
+        if (uploadError) {
+          alert("Image upload failed: " + uploadError.message);
+          btn.disabled = false;
+          btn.innerHTML = `<i class="fa-solid fa-plus"></i> Add Item`;
+          return;
+        }
+
+        const { data: publicUrlData } = db.storage
+          .from("product-images")
+          .getPublicUrl(fileName);
+
+        uploadedImageUrl = publicUrlData.publicUrl;
+      }
 
       const { error } = await db.from("products").insert([
         {
@@ -637,19 +679,23 @@
           publisher: document.getElementById("prodPublisher").value.trim(),
           category: document.getElementById("prodCategory").value,
           price: Number(document.getElementById("prodPrice").value),
-          badge_top: document.getElementById("prodBadgeTop").value.trim().toUpperCase(),
-          badge_num: document.getElementById("prodBadgeNum").value.trim(),
+          image_url: uploadedImageUrl,
+          badge_top: document.getElementById("prodBadgeTop").value.trim().toUpperCase() || "BOOK",
+          badge_num: document.getElementById("prodBadgeNum").value.trim() || "9",
           in_stock: true,
         },
       ]);
 
       btn.disabled = false;
+      btn.innerHTML = `<i class="fa-solid fa-plus"></i> Add Item`;
+
       if (error) {
         alert("Error adding product: " + error.message);
         return;
       }
 
       e.target.reset();
+      imagePreviewWrap.classList.add("hidden");
       fetchAllData();
     });
 
@@ -658,8 +704,17 @@
       fetchAllData();
     };
 
-    window.deleteProduct = async function (id) {
+    window.deleteProduct = async function (id, imageUrl) {
       if (!confirm("Delete this item from the store?")) return;
+
+      // Also delete the image file from Supabase Storage if one exists
+      if (imageUrl && imageUrl.includes("/product-images/")) {
+        const filePath = imageUrl.split("/product-images/")[1];
+        if (filePath) {
+          await db.storage.from("product-images").remove([filePath]);
+        }
+      }
+
       await db.from("products").delete().eq("id", id);
       fetchAllData();
     };
