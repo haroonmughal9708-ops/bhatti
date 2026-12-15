@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bhatti Book Depot &amp; Stationery</title>
+  <title>Bhatti Book Depot &amp; Photo studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -569,6 +569,166 @@
       .product-card { flex-direction: column; align-items: flex-start; }
       .trust-inner { grid-template-columns: 1fr; }
     }
+    /* Footer */
+    .site-footer {
+      background-color: var(--navy);
+      color: var(--white);
+      padding-top: 48px;
+      border-top: 4px solid var(--blue-mid);
+    }
+
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px 36px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1.3fr;
+      gap: 32px;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .footer-brand-icon {
+      width: 44px;
+      height: 40px;
+      background-color: var(--white);
+      color: var(--navy);
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+    }
+
+    .footer-brand-title {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .footer-brand-sub {
+      font-size: 12.5px;
+      font-style: italic;
+      color: #93c5fd;
+    }
+
+    .footer-desc {
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.82);
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 10px;
+    }
+
+    .footer-socials a {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      transition: background-color 0.2s;
+    }
+
+    .footer-socials a:hover {
+      background: var(--blue-mid);
+    }
+
+    .footer-col h3 {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--blue-mid);
+      display: inline-block;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .footer-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: color 0.2s, transform 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: #93c5fd;
+      transform: translateX(3px);
+    }
+
+    .footer-contact {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .footer-contact li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .footer-contact i {
+      color: #93c5fd;
+      margin-top: 3px;
+      font-size: 15px;
+      width: 16px;
+      text-align: center;
+    }
+
+    .footer-bottom {
+      background-color: var(--navy-dark);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 14px 20px;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    .footer-bottom-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media (max-width: 960px) {
+      .footer-inner {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 580px) {
+      .footer-inner {
+        grid-template-columns: 1fr;
+      }
+      .footer-bottom-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
   </style>
 </head>
 <body>
@@ -576,7 +736,7 @@
   <div class="top-bar">
     <div class="top-bar-inner">
       <div class="top-left">
-        <span><i class="fa-solid fa-phone"></i> +92 300 1234567</span>
+        <span><i class="fa-solid fa-phone"></i> +92 305 8271328</span>
         <span class="divider">|</span>
         <span><i class="fa-solid fa-envelope"></i> info@bhattibookdepot.pk</span>
         <span class="divider">|</span>
@@ -599,7 +759,7 @@
         <div class="brand-icon"><i class="fa-solid fa-book-open"></i></div>
         <div>
           <div class="brand-name">Bhatti Book Depot</div>
-          <div class="brand-sub">&amp; Stationery</div>
+          <div class="brand-sub">&amp; Photo Studio</div>
         </div>
       </a>
 
@@ -738,7 +898,95 @@
       </div>
     </div>
   </section>
+<!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <!-- Column 1: Store Info -->
+      <div>
+        <div class="footer-brand">
+          <div class="footer-brand-icon">
+            <i class="fa-solid fa-book-open"></i>
+          </div>
+          <div>
+            <div class="footer-brand-title">Bhatti Book Depot</div>
+            <div class="footer-brand-sub">&amp; Stationery</div>
+          </div>
+        </div>
+        <p class="footer-desc">
+          Your trusted local destination in Gujranwala for Punjab Textbook Board books,
+          school registers, notebooks, art supplies, and office stationery delivered right to your door.
+        </p>
+        <div class="footer-socials">
+          <a href="https://wa.me/923058271328" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+            <i class="fa-brands fa-whatsapp"></i>
+          </a>
+          <a href="#" aria-label="Facebook">
+            <i class="fa-brands fa-facebook-f"></i>
+          </a>
+          <a href="#" aria-label="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+        </div>
+      </div>
 
+      <!-- Column 2: Categories -->
+      <div class="footer-col">
+        <h3>Categories</h3>
+        <ul class="footer-links">
+          <li><a href="#" onclick="setCategory('Textbooks')"><i class="fa-solid fa-angle-right"></i> Textbooks</a></li>
+          <li><a href="#" onclick="setCategory('Notebooks & Registers')"><i class="fa-solid fa-angle-right"></i> Notebooks &amp; Registers</a></li>
+          <li><a href="#" onclick="setCategory('Pens & Markers')"><i class="fa-solid fa-angle-right"></i> Pens &amp; Markers</a></li>
+          <li><a href="#" onclick="setCategory('Art Supplies')"><i class="fa-solid fa-angle-right"></i> Art Supplies</a></li>
+          <li><a href="#" onclick="setCategory('Office Stationery')"><i class="fa-solid fa-angle-right"></i> Office Stationery</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Quick Links -->
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="#" onclick="setCategory('All')"><i class="fa-solid fa-angle-right"></i> All Products</a></li>
+          <li><a href="javascript:void(0)" onclick="toggleDrawer(true)"><i class="fa-solid fa-angle-right"></i> View Cart</a></li>
+          <li><a href="https://wa.me/923058271328" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-angle-right"></i> Order on WhatsApp</a></li>
+          <li><a href="admin.html"><i class="fa-solid fa-angle-right"></i> Admin Login</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 4: Contact & Location -->
+      <div class="footer-col">
+        <h3>Contact Us</h3>
+        <ul class="footer-contact">
+          <li>
+            <i class="fa-solid fa-location-dot"></i>
+            <span>Sui Gas Road, Gujranwala, near MFC</span>
+          </li>
+          <li>
+            <i class="fa-solid fa-phone"></i>
+            <a href="tel:+923058271328">+92 305 8271328</a>
+          </li>
+          <li>
+            <i class="fa-brands fa-whatsapp"></i>
+            <a href="https://wa.me/923058271328" target="_blank" rel="noopener noreferrer">+92 305 8271328</a>
+          </li>
+          <li>
+            <i class="fa-solid fa-envelope"></i>
+            <a href="mailto:info@bhattibookdepot.pk">info@bhattibookdepot.pk</a>
+          </li>
+          <li>
+            <i class="fa-solid fa-clock"></i>
+            <span>Mon – Sat: 9:00 AM – 9:00 PM</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-bottom-inner">
+        <span>&copy; 2026 Bhatti Book Depot &amp; Stationery. All rights reserved.</span>
+        <span>Cash on Delivery Available in Gujranwala &amp; Across Pakistan</span>
+      </div>
+    </div>
+  </footer>
   <!-- Floating WhatsApp Button -->
   <a
     href="https://wa.me/923001234567"
