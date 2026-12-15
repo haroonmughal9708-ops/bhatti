@@ -823,13 +823,21 @@
               <span class="stock-badge ${product.in_stock ? "" : "out"}">
                 ${product.in_stock ? "In Stock" : "Out of Stock"}
               </span>
-              <div class="product-thumb-box">
-                <div style="display:flex;justify-content:space-between;align-items:baseline;">
-                  <span style="font-size:10px;">${product.badge_top}</span>
-                  <span style="font-size:20px;">${product.badge_num}</span>
-                </div>
-                <span style="font-size:10px;text-align:center;">${product.category}</span>
-              </div>
+              ${
+                product.image_url
+                  ? `<img
+                       src="${product.image_url}"
+                       alt="${product.title}"
+                       style="width:100%;height:150px;object-fit:cover;border-radius:4px;display:block;"
+                     />`
+                  : `<div class="product-thumb-box">
+                       <div style="display:flex;justify-content:space-between;align-items:baseline;">
+                         <span style="font-size:10px;">${product.badge_top}</span>
+                         <span style="font-size:20px;">${product.badge_num}</span>
+                       </div>
+                       <span style="font-size:10px;text-align:center;">${product.category}</span>
+                     </div>`
+              }
             </div>
 
             <div class="product-info">
