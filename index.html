@@ -868,6 +868,245 @@
       gap: 10px;
     }
 
+    /* Clickable Product Card & Image */
+    .product-card {
+      cursor: pointer;
+    }
+
+    .product-card:hover {
+      border-color: var(--navy);
+    }
+
+    /* Product Details Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      place-items: center;
+      padding: 16px;
+      z-index: 150;
+    }
+
+    .modal-backdrop.open {
+      display: grid;
+    }
+
+    .detail-modal {
+      width: 100%;
+      max-width: 660px;
+      background: var(--white);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+    }
+
+    .detail-modal-close {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: #f1f5f9;
+      color: var(--text-dark);
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .detail-img-box {
+      background: #f8fafc;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid #e5e7eb;
+    }
+
+    .detail-img-box img {
+      max-width: 100%;
+      max-height: 320px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+
+    .detail-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .detail-category {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--blue-mid);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .detail-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-dark);
+      line-height: 1.25;
+    }
+
+    .detail-publisher {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .detail-price {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 4px 0;
+    }
+
+    /* Added-to-Cart Pop-Up */
+    .cart-popup-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: none;
+      place-items: center;
+      padding: 16px;
+      z-index: 180;
+    }
+
+    .cart-popup-backdrop.open {
+      display: grid;
+    }
+
+    .cart-popup {
+      width: 100%;
+      max-width: 360px;
+      background: var(--white);
+      border-radius: 12px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.22);
+    }
+
+    .cart-popup-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: #dcfce7;
+      color: var(--green-badge);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+    }
+
+    .cart-popup-msg {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 18px;
+    }
+
+    .cart-popup-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .see-cart-btn {
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .see-cart-btn:hover {
+      background: var(--navy-dark);
+    }
+
+    .continue-btn {
+      background: #f1f5f9;
+      color: var(--text-dark);
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .detail-qty-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 4px 0 6px;
+    }
+
+    .detail-qty-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .detail-qty-box {
+      display: inline-flex;
+      align-items: center;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--white);
+    }
+
+    .detail-qty-btn {
+      width: 32px;
+      height: 32px;
+      border: none;
+      background: #f8fafc;
+      color: var(--navy);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .detail-qty-btn:hover {
+      background: #eff6ff;
+    }
+
+    .detail-qty-value {
+      min-width: 34px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+
+    @media (max-width: 640px) {
+      .detail-modal {
+        grid-template-columns: 1fr;
+        max-height: 90vh;
+        overflow-y: auto;
+      }
+
+      .detail-img-box {
+        border-right: none;
+        border-bottom: 1px solid #e5e7eb;
+        padding: 16px;
+      }
+    }
+
     @media (max-width: 960px) {
       .footer-inner {
         grid-template-columns: repeat(2, 1fr);
@@ -1150,6 +1389,35 @@
   >
     <i class="fa-brands fa-whatsapp"></i>
   </a>
+  <!-- Product Details Pop-Up Modal -->
+  <div class="modal-backdrop" id="productDetailBackdrop">
+    <div class="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <button type="button" class="detail-modal-close" id="closeDetailBtn" aria-label="Close">&times;</button>
+      <div class="detail-img-box" id="detailImgBox"></div>
+      <div class="detail-body">
+        <span class="detail-category" id="detailCategory"></span>
+        <h2 class="detail-title" id="detailTitle"></h2>
+        <p class="detail-publisher" id="detailPublisher"></p>
+        <div id="detailStock"></div>
+        <div class="detail-price" id="detailPrice"></div>
+        <button type="button" class="add-cart-btn" id="detailAddCartBtn">
+          <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Item Added to Cart Pop-Up -->
+  <div class="cart-popup-backdrop" id="cartPopupBackdrop">
+    <div class="cart-popup" role="dialog" aria-modal="true">
+      <div class="cart-popup-icon"><i class="fa-solid fa-check"></i></div>
+      <p class="cart-popup-msg">your item is added to cart</p>
+      <div class="cart-popup-actions">
+        <button type="button" class="see-cart-btn" id="seeYourCartBtn">see your cart</button>
+        <button type="button" class="continue-btn" id="closeCartPopupBtn">Keep Shopping</button>
+      </div>
+    </div>
+  </div>
 
   <script>
     // 1. Initialize Supabase Client
@@ -1188,6 +1456,10 @@
     }
 
     // 3. Filter, Sort & Render Products
+    let selectedDetailProductId = null;
+    const productDetailBackdrop = document.getElementById("productDetailBackdrop");
+    const cartPopupBackdrop = document.getElementById("cartPopupBackdrop");
+
     function renderProducts() {
       let filtered = [...allProducts];
 
@@ -1219,7 +1491,7 @@
       productsGrid.innerHTML = filtered
         .map(
           (product) => `
-          <article class="product-card">
+          <article class="product-card" onclick="openProductDetail(${product.id})">
             <div class="product-thumb-wrap">
               <span class="stock-badge ${product.in_stock ? "" : "out"}">
                 ${product.in_stock ? "In Stock" : "Out of Stock"}
@@ -1229,7 +1501,7 @@
                   ? `<img
                        src="${product.image_url}"
                        alt="${product.title}"
-                       style="width:100%;height:150px;object-fit:cover;border-radius:4px;display:block;"
+                       class="product-img"
                      />`
                   : `<div class="product-thumb-box">
                        <div style="display:flex;justify-content:space-between;align-items:baseline;">
@@ -1248,7 +1520,7 @@
               <button
                 type="button"
                 class="add-cart-btn"
-                onclick="addToCart(${product.id})"
+                onclick="event.stopPropagation(); addToCart(${product.id});"
                 ${!product.in_stock ? "disabled style='opacity:0.5;cursor:not-allowed;'" : ""}
               >
                 <i class="fa-solid fa-cart-shopping"></i> Add to Cart
@@ -1293,6 +1565,56 @@
         .join("");
     }
 
+   window.openProductDetail = function (productId) {
+      const product = allProducts.find((p) => p.id === productId);
+      if (!product) return;
+
+      selectedDetailProductId = product.id;
+      document.getElementById("detailCategory").textContent = product.category;
+      document.getElementById("detailTitle").textContent = product.title;
+      document.getElementById("detailPublisher").textContent = product.publisher;
+      document.getElementById("detailPrice").textContent =
+        `Rs. ${Number(product.price).toLocaleString()}`;
+
+      document.getElementById("detailStock").innerHTML = product.in_stock
+        ? `<span class="badge badge-green" style="background:#dcfce7;color:#166534;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;">In Stock</span>`
+        : `<span class="badge badge-red" style="background:#fee2e2;color:#991b1b;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;">Out of Stock</span>`;
+
+      document.getElementById("detailImgBox").innerHTML = product.image_url
+        ? `<img src="${product.image_url}" alt="${product.title}" />`
+        : `<div class="product-thumb-box" style="width:140px;height:180px;">
+             <div style="display:flex;justify-content:space-between;align-items:baseline;">
+               <span style="font-size:11px;">${product.badge_top}</span>
+               <span style="font-size:22px;">${product.badge_num}</span>
+             </div>
+             <span style="font-size:11px;text-align:center;">${product.category}</span>
+           </div>`;
+
+      const detailAddBtn = document.getElementById("detailAddCartBtn");
+      detailAddBtn.disabled = !product.in_stock;
+      detailAddBtn.style.opacity = product.in_stock ? "1" : "0.5";
+      detailAddBtn.style.cursor = product.in_stock ? "pointer" : "not-allowed";
+
+      productDetailBackdrop.classList.add("open");
+    };
+
+    document.getElementById("closeDetailBtn").addEventListener("click", () => {
+      productDetailBackdrop.classList.remove("open");
+    });
+
+    productDetailBackdrop.addEventListener("click", (e) => {
+      if (e.target === productDetailBackdrop) {
+        productDetailBackdrop.classList.remove("open");
+      }
+    });
+
+    document.getElementById("detailAddCartBtn").addEventListener("click", () => {
+      if (selectedDetailProductId !== null) {
+        productDetailBackdrop.classList.remove("open");
+        window.addToCart(selectedDetailProductId);
+      }
+    });
+
     window.addToCart = function (productId) {
       const product = allProducts.find((p) => p.id === productId);
       if (!product) return;
@@ -1309,18 +1631,23 @@
         });
       }
       saveAndRenderCart();
+      cartPopupBackdrop.classList.add("open");
     };
 
-    window.updateQty = function (productId, delta) {
-      const idx = cart.findIndex((item) => item.id === productId);
-      if (idx === -1) return;
+    document.getElementById("closeCartPopupBtn").addEventListener("click", () => {
+      cartPopupBackdrop.classList.remove("open");
+    });
 
-      cart[idx].qty += delta;
-      if (cart[idx].qty <= 0) {
-        cart.splice(idx, 1);
+    cartPopupBackdrop.addEventListener("click", (e) => {
+      if (e.target === cartPopupBackdrop) {
+        cartPopupBackdrop.classList.remove("open");
       }
-      saveAndRenderCart();
-    };
+    });
+
+    document.getElementById("seeYourCartBtn").addEventListener("click", () => {
+      cartPopupBackdrop.classList.remove("open");
+      toggleDrawer(true);
+    });
 
     // 5. Submit Order to Supabase `orders` table
     document.getElementById("checkoutForm").addEventListener("submit", async (e) => {
